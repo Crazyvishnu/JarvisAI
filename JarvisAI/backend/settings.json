@@ -1,0 +1,6 @@
+{
+    "provider": "auto",
+    "nvidia_api_key": "",
+    "nvidia_model": "meta/llama-3.3-70b-instruct",
+    "voice": true
+}

@@ -1,0 +1,14 @@
+.env
+.env.local
+frontend/.env.local
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+node_modules/
+dist/
+browser_screenshot.png
+backend/github_test.png
