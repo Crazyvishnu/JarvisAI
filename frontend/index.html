@@ -4,22 +4,78 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JARVIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <canvas id="orb-canvas"></canvas>
 
-    <!-- Minimal controls — top right -->
+    <!-- Animated scan line -->
+    <div id="scan-line"></div>
+
+    <!-- HUD corner brackets -->
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+
+    <!-- Top HUD bar -->
+    <div id="hud-top-bar">
+      <div class="hud-sys-info">
+        <span class="hud-label">SYS</span>
+        <span class="hud-val" id="sys-time">--:--:--</span>
+      </div>
+      <div class="hud-title">
+        <span class="hud-label-lg">J.A.R.V.I.S</span>
+        <span class="hud-sub">JUST A RATHER VERY INTELLIGENT SYSTEM</span>
+      </div>
+      <div class="hud-sys-info">
+        <span class="hud-label">NET</span>
+        <span class="hud-val hud-online">ONLINE</span>
+      </div>
+    </div>
+
+    <!-- Left HUD panel -->
+    <div id="hud-left">
+      <div class="hud-panel-title">SYSTEM</div>
+      <div class="hud-data-row"><span>CPU</span><span class="hud-val-sm">idle</span></div>
+      <div class="hud-data-row"><span>MEM</span><span class="hud-val-sm">active</span></div>
+      <div class="hud-data-row"><span>VER</span><span class="hud-val-sm">v3.1.4</span></div>
+      <div class="hud-data-row"><span>MODE</span><span class="hud-val-sm">VOICE</span></div>
+      <div class="hud-divider"></div>
+      <div class="hud-panel-title">MODULES</div>
+      <div class="hud-data-row"><span>BRAIN</span><span class="hud-dot hud-dot-green"></span></div>
+      <div class="hud-data-row"><span>VOICE</span><span class="hud-dot hud-dot-green"></span></div>
+      <div class="hud-data-row"><span>MEMORY</span><span class="hud-dot hud-dot-green"></span></div>
+      <div class="hud-data-row"><span>BROWSER</span><span class="hud-dot hud-dot-yellow"></span></div>
+    </div>
+
+    <!-- Right HUD panel -->
+    <div id="hud-right">
+      <div class="hud-panel-title">AUDIO</div>
+      <div class="hud-data-row"><span>INPUT</span><span class="hud-val-sm">MIC</span></div>
+      <div class="hud-data-row"><span>OUTPUT</span><span class="hud-val-sm">TTS</span></div>
+      <div class="hud-data-row"><span>MODEL</span><span class="hud-val-sm">FISH</span></div>
+      <div class="hud-divider"></div>
+      <div class="hud-panel-title">AI ENGINE</div>
+      <div class="hud-data-row"><span>FAST</span><span class="hud-val-sm">HAIKU</span></div>
+      <div class="hud-data-row"><span>DEEP</span><span class="hud-val-sm">OPUS</span></div>
+      <div class="hud-data-row"><span>PLAN</span><span class="hud-dot hud-dot-green"></span></div>
+    </div>
+
+    <!-- Controls -->
     <div id="controls">
       <button id="btn-mute" title="Mute/Unmute">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
           <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
           <line x1="12" y1="19" x2="12" y2="23"/>
         </svg>
       </button>
       <button id="btn-menu" title="Menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
         </svg>
       </button>
@@ -32,9 +88,31 @@
       <button id="btn-fix-self">Fix Yourself</button>
     </div>
 
-    <div id="status-text"></div>
-    <div id="jarvis-label">JARVIS</div>
-    <div id="error-text"></div>
+    <!-- Bottom HUD -->
+    <div id="hud-bottom">
+      <div class="hud-bottom-left">
+        <div class="hud-freq-bar">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="hud-bottom-center">
+        <div id="status-text"></div>
+        <div id="jarvis-label">J.A.R.V.I.S</div>
+      </div>
+      <div class="hud-bottom-right">
+        <div id="error-text"></div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
+    <script>
+      function updateClock() {
+        const el = document.getElementById("sys-time");
+        if (el) el.textContent = new Date().toLocaleTimeString("en-US", { hour12: false });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
   </body>
 </html>
